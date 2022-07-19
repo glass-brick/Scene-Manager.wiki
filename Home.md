@@ -2,6 +2,8 @@
 
 Welcome to the wiki! As the plugin grows, this wiki will replace the README.md file, which is already getting too big to manage.
 
+Are you lost? [Click here to get started!](https://github.com/glass-brick/Scene-Manager/wiki/Getting-started)
+
 ## About Scene Manager
 
 This plugin was originally made to serve a few use-cases in our team's workflow. It's purpose is to have a simple library that solves problems related to Scene changes. Right now, this means easy transitions and keeping references to unique nodes, but that may change in the future.
