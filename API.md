@@ -15,6 +15,7 @@
 >   - [scene_loaded](#scene_loaded)
 >   - [fade_complete](#fade_complete)
 >   - [transition_finished](#transition_finished)
+> - [Deprecation Warnings](#Deprecation-Warnings)
 
 # Methods
 
@@ -190,3 +191,14 @@ Emitted when the fade-to-black animation finishes
 ## transition_finished
 
 Emitted when the transition finishes
+
+# Deprecation Warnings
+
+The following deprecation warnings are in effect. These features may still work, but will be removed in the future. If you use any of the features below, please follow the instructions:
+
+- `type` option and `FadeTypes` enum: **remove entirely**. For normal fade transitions, use `"pattern": "fade"`.
+- `shader_pattern` option: replace for `pattern`
+- `shader_pattern_enter` option: replace for `pattern_enter`
+- `shader_pattern_leave` option: replace for `pattern_leave`
+- `no_scene_change` option: replace for `skip_scene_change`
+- `ease`, `ease_enter`, `ease_leave` options: do not use `bool` values. Replace `true -> 0.5` and `false -> 1.0`.
