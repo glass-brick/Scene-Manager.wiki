@@ -1,18 +1,26 @@
 # Table of contents
 
-> - [change_scene()](#change_scene)
-> - [reload_scene()](#reload_scene)
-> - [fade_in_place()](#fade_in_place)
-> - [fade_out()](#fade_out)
-> - [fade_in()](#fade_in)
-> - [set_animation_player()](#set_animation_player)
-> - [get_entity()](#get_entity)
-> - [is_transitioning](#is_transitioning)
+> - [Methods](#methods)
+>   - [change_scene()](#change_scene)
+>   - [reload_scene()](#reload_scene)
+>   - [fade_in_place()](#fade_in_place)
+>   - [fade_out()](#fade_out)
+>   - [fade_in()](#fade_in)
+>   - [set_animation_player()](#set_animation_player)
+>   - [get_entity()](#get_entity)
+> - [Variables](#Variables)
+>   - [is_transitioning](#is_transitioning)
 > - [Signals](#Signals)
+>   - [scene_unloaded](#scene_unloaded)
+>   - [scene_loaded](#scene_loaded)
+>   - [fade_complete](#fade_complete)
+>   - [transition_finished](#transition_finished)
 
-# change_scene()
+# Methods
 
-```
+## change_scene()
+
+```gd
 SceneManager.change_scene(scene: (String || PackedScene)?, options: Dictionary = defaultOptions) -> void
 ```
 
@@ -52,9 +60,9 @@ The following patterns are available out-of-the-box:
 - `"squares"`
 - `"vertical"`
 
-# reload_scene()
+## reload_scene()
 
-```
+```gd
 SceneManager.reload_scene(options: Dictionary = defaultOptions) -> void
 ```
 
@@ -62,23 +70,23 @@ This method functions exactly like `change_scene(current_scene_path, options)`, 
 
 Of note, is that this method will not trigger the `scene_unloaded` signal, since nothing is being unloaded. It will however trigger the `scene_loaded` signal. If a legitimate use-case for a `scene_reloaded` signal arises please open an issue and we will change it.
 
-# fade_in_place()
+## fade_in_place()
 
-```
+```gd
 SceneManager.fade_in_place(options: Dictionary = defaultOptions)
 ```
 
 This method functions exactly like `reload_scene({ "no_scene_change": true })`, it will simply trigger the transition used in options, without modifying anything. You can use the `fade_complete` signal if you want to change something while the screen is completely black.
 
-# fade_out()
+## fade_out()
 
-```
+```gd
 SceneManager.fade_out(options: Dictionary = defaultOptions)
 ```
 
 This method fades out the screen, useful when you want to fade to black and do some calculations/processing manually. Works well in conjunction with the `"skip_fade_out"` option.
 
-```
+```gd
 yield (SceneManager.fade_out(), "completed")
 // Do something
 SceneManager.change_scene(new_scene, { "skip_fade_out": true })
@@ -91,9 +99,9 @@ It can take the following options, with the same defaults as `change_scene`:
 - `pattern`
 - `ease`
 
-# fade_in()
+## fade_in()
 
-```
+```gd
 SceneManager.fade_in(options: Dictionary = defaultOptions)
 ```
 
@@ -107,9 +115,9 @@ It can take the following options, with the same defaults as `change_scene`:
 - `invert_on_leave`
 - `ease`
 
-# set_animation_player()
+## set_animation_player()
 
-```
+```gd
 SceneManager.set_animation_player(animation_player: String || PackedScene)
 ```
 
@@ -130,9 +138,9 @@ Add your animations to this `AnimationPlayer` and then use their names in the op
 
 Please check the demo files in this repository for a complete example.
 
-# get_entity()
+## get_entity()
 
-```
+```gd
 SceneManager.get_entity(entity_name: String)
 ```
 
@@ -145,9 +153,11 @@ yield(SceneManager, "scene_loaded")
 Player = SceneManager.get_entity("Player")
 ```
 
-# is_transitioning
+# Variables
 
-```
+## is_transitioning
+
+```gd
 SceneManager.is_transitioning: bool
 ```
 
@@ -155,7 +165,28 @@ This variable changes depending of wether a transition is active or not. You can
 
 # Signals
 
-- `scene_unloaded`: emitted when the first scene is unloaded
-- `scene_loaded`: emitted when the new scene is loaaded
-- `fade_complete`: emitted when the fade-to-black animation finishes
-- `transition_finished`: emitted when the transition finishes
+Signals are useful to connect methods to them, or wait for them to happen before executing the next line.
+
+```gd
+# wait for the "scene_loaded" signal to be emitted
+yield(SceneManager, "scene_loaded")
+
+# connect the method "_on_scene_loaded" from your object so it runs when SceneManager emits the signal
+SceneManager.connect("scene_loaded", self, "_on_scene_loaded")
+```
+
+## scene_unloaded
+
+Emitted when the first scene is unloaded
+
+## scene_loaded
+
+Emitted when the new scene is loaaded
+
+## fade_complete
+
+Emitted when the fade-to-black animation finishes
+
+## transition_finished
+
+Emitted when the transition finishes
