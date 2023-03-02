@@ -12,7 +12,7 @@ SceneManager.change_scene('res://demo/test.tscn')
 
 There are similar methods for reloading your scene and making a fade without transition, read the [API docs](https://github.com/glass-brick/Scene-Manager/wiki/API)!
 
-## Custom animations (BETA)
+## Custom animations
 
 Now you can add your very own `AnimationPlayer` to complement the one packaged in SceneManager!
 
@@ -38,9 +38,24 @@ SceneManager.change_scene('res://demo/test2.tscn', {"animation_name_enter": "rol
 
 As always, check the demo in this repo or the [API docs](https://github.com/glass-brick/Scene-Manager/wiki/API) for more info!
 
-**BETA DISCLOSURE**: This feature is brand-new, bug reports and suggestions are appreciated in the Github issues tab!
+## Callbacks (New in Godot 4!)
 
----
+Since GDScript now supports Callables, we can easily send functions as parameters in our transition options. This allows a pretty useful pattern to be easily implemented: Callbacks.
+
+If you want some snippet of code to run at specific moments of a transition, you can send it inside of a callable like so:
+```gd
+SceneManager.change_scene("res://demo/test2.tscn", {
+  "on_tree_enter": func(scene): print("wow I just entered the tree!")
+})
+```
+
+This is somewhat similar to how you could use Signals before, but the main advantage is that you can execute code declared in nodes that are already unmounted.
+
+There are 4 currently available callbacks: 
+- "on_tree_enter": called when the new scene enters the tree
+- "on_ready": called when the new scene is ready
+- "on_fade_out": called when the fade_out is complete (screen is completely black)
+- "on_fade_in": called when the fade_in is complete (transition is completely finished)
 
 ## Entity Singletons
 
