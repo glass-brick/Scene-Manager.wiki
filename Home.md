@@ -23,6 +23,6 @@ Our main goal is to provide a general-use, focused and simple API. This means a 
 
 We accept and encourage code contributions. Make sure to create an issue beforehand detailing the changes you want to make, since they may or may not align with our goals for this library. Anyone who shares our goals and contributes can become a maintainer if they wish to.
 
-## Godot 4 support
+## Godot 3 support
 
-We currently have [a second branch dedicated to supporting Godot 4](https://github.com/glass-brick/Scene-Manager/tree/godot-4.x). As the engine is still in alpha and quite unstable, we're not actively supporting it yet, but if you find an issue **and** have a fix for it, feel free to open a Pull Request. It will most likely be merged without issue.
+Since Godot 4 is now released, the main branch has switched to the Godot 4 version, and all releases after 1.0 target Godot 4. Godot 3 is still supported in our `legacy-godot-3.x` branch, and further releases targeting Godot 3 will be 0.x
