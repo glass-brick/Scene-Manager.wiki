@@ -106,7 +106,7 @@ Here are all the possible options with their type, default value, and explanatio
 |skip_scene_change|Bool|false| If set to true, skips the actual scene change/reload, leaving only the transition.
 |skip_fade_out|Bool|false| If set to true, skips the initial "fade" part of the transition
 |skip_fade_in|Bool|false| If set to true, skips the final "fade" part of the transition
-|pattern|String or Texture|'fade'|Pattern to use for the transition. Using a simple name will load the premade patterns we have designed ([check the list down below!](#built-in-patterns)). Otherwise, you may pass an absolute path to your own pattern `"res://my_pattern.png"` or a `Texture` object. You can also specify `'fade'` for a simple fade transition.
+|pattern|String or Texture|'fade'|Pattern to use for the transition. Using a simple name will load the premade patterns we have designed ([check the list down below!](#built-in-patterns)). Otherwise, you may pass an absolute path to your own pattern `"res://my_pattern.png"` or a `Texture` object.
 |pattern_enter|String or Texture|Same as 'pattern' value|Same as `pattern`, but overrides the pattern only for the fade-to-black transition.
 |pattern_leave|String or Texture|Same as 'pattern' value|Same as `pattern`, but overrides the pattern only for the fade-from-black transition.
 |invert_on_leave|Bool|true|Wether the transition should invert when fading out of black. This usually looks better on, the effect is that the first pixels that turned black are the first ones that fade into the new screen. This generally works for "sweep" transitions like `"horizontal"`, but others such as `"curtains"` might look better with this flag turned off
