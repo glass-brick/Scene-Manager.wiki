@@ -22,7 +22,7 @@ These functions are the bread and butter of scene manager. They allow you to cha
 ### change_scene()
 
 ```gd
-SceneManager.change_scene(scene: (String || PackedScene)?, options: Dictionary = defaultOptions) -> void
+SceneManager.change_scene(scene: (String || PackedScene)?, options: TransitionOptions) -> void
 ```
 
 This method lets you easily change scenes with transitions.
@@ -34,7 +34,7 @@ but for ease-of-use we recommend using the `reload_scene()` function explained f
 ### reload_scene()
 
 ```gd
-SceneManager.reload_scene(options: Dictionary = defaultOptions) -> void
+SceneManager.reload_scene(options: TransitionOptions) -> void
 ```
 
 This method reloads your current scene scene, resetting it to it's initial state.
@@ -44,7 +44,7 @@ Of note, is that this method will not trigger the `scene_unloaded` signal, since
 ### fade_in_place()
 
 ```gd
-SceneManager.fade_in_place(options: Dictionary = defaultOptions)
+SceneManager.fade_in_place(options: TransitionOptions)
 ```
 
 This method will simply trigger the transition, without modifying anything. You can use the `fade_complete` signal or the `on_fade_out` callback if you want to change something while the screen is completely black.
@@ -52,7 +52,7 @@ This method will simply trigger the transition, without modifying anything. You 
 ### fade_out()
 
 ```gd
-SceneManager.fade_out(options: Dictionary = defaultOptions)
+SceneManager.fade_out(options: TransitionOptions)
 ```
 
 This method fades out the screen, useful when you want to fade to black and do some calculations/processing manually. Works well in conjunction with the `"skip_fade_out"` option.
@@ -63,7 +63,7 @@ await SceneManager.fade_out()
 SceneManager.change_scene(new_scene, { "skip_fade_out": true })
 ```
 
-It can take the following options, with the same defaults as `change_scene`:
+It can take the following options:
 
 - `speed`
 - `color`
@@ -73,12 +73,12 @@ It can take the following options, with the same defaults as `change_scene`:
 ### fade_in()
 
 ```gd
-SceneManager.fade_in(options: Dictionary = defaultOptions)
+SceneManager.fade_in(options: TransitionOptions)
 ```
 
 This method fades in the screen, useful to do if you want an initial transition when opening the game.
 
-It can take the following options, with the same defaults as `change_scene`:
+It can take the following options:
 
 - `speed`
 - `color`
