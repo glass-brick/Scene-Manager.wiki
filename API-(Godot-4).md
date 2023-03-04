@@ -1,11 +1,13 @@
 # Table of contents
 
 > - [Methods](#methods)
->   - [change_scene()](#change_scene)
->   - [reload_scene()](#reload_scene)
->   - [fade_in_place()](#fade_in_place)
->   - [fade_out()](#fade_out)
->   - [fade_in()](#fade_in)
+>   - [Transition Methods](#transition-methods)
+>     - [change_scene()](#change_scene)
+>     - [reload_scene()](#reload_scene)
+>     - [fade_in_place()](#fade_in_place)
+>     - [fade_out()](#fade_out)
+>     - [fade_in()](#fade_in)
+>     - [Transition Options](#transition-options)
 >   - [set_animation_player()](#set_animation_player)
 >   - [get_entity()](#get_entity)
 > - [Variables](#Variables)
@@ -13,18 +15,88 @@
 
 # Methods
 
-## change_scene()
+## Transition Methods
+
+These functions are the bread and butter of scene manager. They allow you to change and reload scenes, or just use transitions without any effect. They're all configurable through an [optional "options" parameter](#transition-options), so you can make your transition _just right_. 
+
+### change_scene()
 
 ```gd
 SceneManager.change_scene(scene: (String || PackedScene)?, options: Dictionary = defaultOptions) -> void
 ```
 
-This method lets you easily change scenes with transitions. They're highly customizable and we will consider adding progressive loading if it's requested enough.
+This method lets you easily change scenes with transitions.
 
 The `scene` paremeter accepts an absolute file path for your new scene (i.e: 'res://demo/test.tscn') or a `PackedScene`. If `null` is passed as the scene, it will reload the current scene,
-but for ease-of-use we recommend using the `reload_scene(options)` function explained further down.
+but for ease-of-use we recommend using the `reload_scene()` function explained further down.
 
-You can pass the following options to this function in a dictionary:
+
+### reload_scene()
+
+```gd
+SceneManager.reload_scene(options: Dictionary = defaultOptions) -> void
+```
+
+This method reloads your current scene scene, resetting it to it's initial state.
+
+Of note, is that this method will not trigger the `scene_unloaded` signal, since nothing is being unloaded. It will however trigger the `scene_loaded` signal. If a legitimate use-case for a `scene_reloaded` signal arises please open an issue and we will change it.
+
+### fade_in_place()
+
+```gd
+SceneManager.fade_in_place(options: Dictionary = defaultOptions)
+```
+
+This method will simply trigger the transition, without modifying anything. You can use the `fade_complete` signal or the `on_fade_out` callback if you want to change something while the screen is completely black.
+
+### fade_out()
+
+```gd
+SceneManager.fade_out(options: Dictionary = defaultOptions)
+```
+
+This method fades out the screen, useful when you want to fade to black and do some calculations/processing manually. Works well in conjunction with the `"skip_fade_out"` option.
+
+```gd
+await SceneManager.fade_out()
+// Do something
+SceneManager.change_scene(new_scene, { "skip_fade_out": true })
+```
+
+It can take the following options, with the same defaults as `change_scene`:
+
+- `speed`
+- `color`
+- `pattern`
+- `ease`
+
+### fade_in()
+
+```gd
+SceneManager.fade_in(options: Dictionary = defaultOptions)
+```
+
+This method fades in the screen, useful to do if you want an initial transition when opening the game.
+
+It can take the following options, with the same defaults as `change_scene`:
+
+- `speed`
+- `color`
+- `pattern`
+- `invert_on_leave`
+- `ease`
+
+### Transition Options
+
+All the above functions optionally take a [simple godot Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) as a parameter. You can define some or all of the following options, and the remaining ones will stay as their default value.
+
+For example, if you write something like this:
+```gd
+SceneManager.reload_scene({ "speed": 4 })
+```
+Your scene will reload with a transition that is twice as fast, but all the other parameters (animation, color, wait time, etc.) will stay the same.
+
+Here are all the possible options with their type, default value, and explanation:
 
 - `speed : float = 2`: Speed of the moving transition. (Also affects custom animations)
 - `color : Color = Color('#000000')`: Color to use for the transition screen. It's black by default.
@@ -59,68 +131,15 @@ The following patterns are available out-of-the-box:
 - `"squares"`
 - `"vertical"`
 
-## reload_scene()
-
-```gd
-SceneManager.reload_scene(options: Dictionary = defaultOptions) -> void
-```
-
-This method functions exactly like `change_scene(current_scene_path, options)`, but you do not have to provide the path and it should be slightly faster since it reloads the scene rather than removing it and instantiating again.
-
-Of note, is that this method will not trigger the `scene_unloaded` signal, since nothing is being unloaded. It will however trigger the `scene_loaded` signal. If a legitimate use-case for a `scene_reloaded` signal arises please open an issue and we will change it.
-
-## fade_in_place()
-
-```gd
-SceneManager.fade_in_place(options: Dictionary = defaultOptions)
-```
-
-This method functions exactly like `reload_scene({ "skip_scene_change": true })`, it will simply trigger the transition used in options, without modifying anything. You can use the `fade_complete` signal or the `on_fade_out` callback if you want to change something while the screen is completely black.
-
-## fade_out()
-
-```gd
-SceneManager.fade_out(options: Dictionary = defaultOptions)
-```
-
-This method fades out the screen, useful when you want to fade to black and do some calculations/processing manually. Works well in conjunction with the `"skip_fade_out"` option.
-
-```gd
-await SceneManager.fade_out()
-// Do something
-SceneManager.change_scene(new_scene, { "skip_fade_out": true })
-```
-
-It can take the following options, with the same defaults as `change_scene`:
-
-- `speed`
-- `color`
-- `pattern`
-- `ease`
-
-## fade_in()
-
-```gd
-SceneManager.fade_in(options: Dictionary = defaultOptions)
-```
-
-This method fades in the screen, useful to do if you want an initial transition when opening the game.
-
-It can take the following options, with the same defaults as `change_scene`:
-
-- `speed`
-- `color`
-- `pattern`
-- `invert_on_leave`
-- `ease`
-
 ## set_animation_player()
 
 ```gd
 SceneManager.set_animation_player(animation_player: String || PackedScene)
 ```
 
-Set a custom `AnimationPlayer` make your own transitions easily. We recommend doing this only once as early as possible in your game, for example in the `_ready()` method of an autoload or your first scene.
+Set a custom `AnimationPlayer` to make your own transitions easily. This is **NOT** necessary for built-in transitions, and you can still use built-in transitions if you set a custom `AnimationPlayer`.
+
+We recommend doing this only once as early as possible in your game, for example in the `_ready()` method of an autoload or your first scene.
 
 This method receives a path to (or a `PackedScene` of) the location of your `AnimationPlayer` scene.
 
@@ -154,7 +173,7 @@ Player = SceneManager.get_entity("Player")
 
 # Variables
 
-- `SceneManager.is_transitioning: bool`: This variable changes depending of whether a transition is active or not. You can use this to make sure a transition is finished before starting a new one if the `transition_finished` signal does not suit your use-case.
+- `SceneManager.is_transitioning: bool`: This variable changes depending on whether a transition is active or not. You can use this to make sure a transition is finished before starting a new one if the `transition_finished` signal does not suit your use-case.
 
 # Signals
 
