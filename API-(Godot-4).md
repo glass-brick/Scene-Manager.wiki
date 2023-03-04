@@ -22,7 +22,7 @@ These functions are the bread and butter of scene manager. They allow you to cha
 ### change_scene()
 
 ```gd
-SceneManager.change_scene(scene: (String || PackedScene)?, options: TransitionOptions) -> void
+SceneManager.change_scene(scene: (String || PackedScene)?, options: Dictionary = defaultOptions) -> void
 ```
 
 This method lets you easily change scenes with transitions.
@@ -34,7 +34,7 @@ but for ease-of-use we recommend using the `reload_scene()` function explained f
 ### reload_scene()
 
 ```gd
-SceneManager.reload_scene(options: TransitionOptions) -> void
+SceneManager.reload_scene(options: Dictionary = defaultOptions) -> void
 ```
 
 This method reloads your current scene scene, resetting it to it's initial state.
@@ -44,7 +44,7 @@ Of note, is that this method will not trigger the `scene_unloaded` signal, since
 ### fade_in_place()
 
 ```gd
-SceneManager.fade_in_place(options: TransitionOptions)
+SceneManager.fade_in_place(options: Dictionary = defaultOptions)
 ```
 
 This method will simply trigger the transition, without modifying anything. You can use the `fade_complete` signal or the `on_fade_out` callback if you want to change something while the screen is completely black.
@@ -52,7 +52,7 @@ This method will simply trigger the transition, without modifying anything. You 
 ### fade_out()
 
 ```gd
-SceneManager.fade_out(options: TransitionOptions)
+SceneManager.fade_out(options: Dictionary = defaultOptions)
 ```
 
 This method fades out the screen, useful when you want to fade to black and do some calculations/processing manually. Works well in conjunction with the `"skip_fade_out"` option.
@@ -63,7 +63,7 @@ await SceneManager.fade_out()
 SceneManager.change_scene(new_scene, { "skip_fade_out": true })
 ```
 
-It can take the following options:
+It can take the following options, with the same defaults as `change_scene`:
 
 - `speed`
 - `color`
@@ -73,12 +73,12 @@ It can take the following options:
 ### fade_in()
 
 ```gd
-SceneManager.fade_in(options: TransitionOptions)
+SceneManager.fade_in(options: Dictionary = defaultOptions)
 ```
 
 This method fades in the screen, useful to do if you want an initial transition when opening the game.
 
-It can take the following options:
+It can take the following options, with the same defaults as `change_scene`:
 
 - `speed`
 - `color`
@@ -98,28 +98,30 @@ Your scene will reload with a transition that is twice as fast, but all the othe
 
 Here are all the possible options with their type, default value, and explanation:
 
-- `speed : float = 2`: Speed of the moving transition. (Also affects custom animations)
-- `color : Color = Color('#000000')`: Color to use for the transition screen. It's black by default.
-- `wait_time : float = 0.5`: Time spent in the transition screen while switching scenes. Leaving it at 0 with fade will result in the screen not turning black, so it waits a little bit by default.
-- `skip_scene_change : Bool = false`: If set to true, skips the actual scene change/reload, leaving only the transition.
-- `skip_fade_out : Bool = false`: If set to true, skips the initial "fade" part of the transition
-- `skip_fade_in : Bool = false`: If set to true, skips the final "fade" part of the transition
-- `pattern : (String || Texture) = 'fade'`: Pattern to use for the transition. Using a simple name will load the premade patterns we have designed (you can see them in `addons/scene_manager/shader_patterns`). Otherwise, you may pass an absolute path to your own pattern `"res://my_pattern.png"` or a `Texture` object. You can also specify `'fade'` for a simple fade transition.
-- `pattern_enter : (String || Texture) = pattern`: Same as `pattern`, but overrides the pattern only for the fade-to-black transition.
-- `pattern_leave : (String || Texture) = pattern`: Same as `pattern`, but overrides the pattern only for the fade-from-black transition.
-- `invert_on_leave : Bool = true`: Wether the transition should invert when fading out of black. This usually looks better on, the effect is that the first pixels that turned black are the first ones that fade into the new screen. This generally works for "sweep" transitions like `"horizontal"`, but others such as `"curtains"` might look better with this flag turned off
-- `ease : float = 1.0`: Amount of ease the animation should have during the transition.
-- `ease_enter : float = ease`: Amount of ease the animation should have during the fade-to-black transition.
-- `ease_leave : float = ease`: Amount of ease the animation should have during the fade-from-black transition.
-- `animation_name : String`: Name of an animation set in `set_animation_player()` which will be played for both in and out transitions
-- `animation_name_enter : String`: Name of an animation set in `set_animation_player()` which will be played for the fade-to-black transition
-- `animation_name_leave : String`: Name of an animation set in `set_animation_player()` which will be played for the fade-from-black transition
-- `on_tree_enter : Callable(new_scene: Node)`: Custom callback called when the new scene enters the tree hierarchy
-- `on_ready : Callable(new_scene: Node)`: Custom callback called when the new scene is ready
-- `on_fade_out : Callable()`: Custom callback called when the fade_out is finished (screen completely black)
-- `on_fade_in : Callable()`: Custom callback called when the fade_in is finished (transition completely finished)
+|Key|Type|Default value|Explanation|
+|---|----|----|--------------------|
+|speed|float|2| Speed of the moving transition. (Also affects custom animations)
+|color|Color|Color('#000000')| Color to use for the transition screen. It's black by default.
+|wait_time|float|0.5| Time spent in the transition screen while switching scenes. Leaving it at 0 with fade will result in the screen not turning black, so it waits a little bit by default.
+|skip_scene_change|Bool|false| If set to true, skips the actual scene change/reload, leaving only the transition.
+|skip_fade_out|Bool|false| If set to true, skips the initial "fade" part of the transition
+|skip_fade_in|Bool|false| If set to true, skips the final "fade" part of the transition
+|pattern|String or Texture|'fade'|Pattern to use for the transition. Using a simple name will load the premade patterns we have designed ([check the list down below!](#built-in-patterns)). Otherwise, you may pass an absolute path to your own pattern `"res://my_pattern.png"` or a `Texture` object. You can also specify `'fade'` for a simple fade transition.
+|pattern_enter|String or Texture|Same as 'pattern' value|Same as `pattern`, but overrides the pattern only for the fade-to-black transition.
+|pattern_leave|String or Texture|Same as 'pattern' value|Same as `pattern`, but overrides the pattern only for the fade-from-black transition.
+|invert_on_leave|Bool|true|Wether the transition should invert when fading out of black. This usually looks better on, the effect is that the first pixels that turned black are the first ones that fade into the new screen. This generally works for "sweep" transitions like `"horizontal"`, but others such as `"curtains"` might look better with this flag turned off
+|ease|float|1.0|Amount of ease the animation should have during the transition.
+|ease_enter|float|Same as 'ease' value|Amount of ease the animation should have during the fade-to-black transition.
+|ease_leave|float|Same as 'ease' value|Amount of ease the animation should have during the fade-from-black transition.
+|animation_name|String|null|Name of an animation set in `set_animation_player()` which will be played for both in and out transitions
+|animation_name_enter|String|Same as 'animation_name' value|Same as `animation_name`, but overrides the pattern only for the fade-to-black transition.
+|animation_name_leave|String|Same as 'animation_name' value|Same as `animation_name`, but overrides the pattern only for the fade-from-black transition.
+|on_tree_enter|Callable(new_scene: Node)|Empty Callable|Custom callback called when the new scene enters the tree hierarchy
+|on_ready|Callable(new_scene: Node)|Empty Callable|Custom callback called when the new scene is ready
+|on_fade_out|Callable|Empty Callable|Custom callback called when the fade_out is finished (screen completely black)
+|on_fade_in|Callable|Empty Callable|Custom callback called when the fade_in is finished (transition completely finished)
 
-The following patterns are available out-of-the-box:
+### Built-in patterns:
 
 - `"fade"`
 - `"circle"`
