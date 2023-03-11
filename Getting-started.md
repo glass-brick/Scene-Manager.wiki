@@ -17,4 +17,4 @@ Method 3 (Via Github source, **this will download the latest code, even if it's 
 
 # Use the library
 
-The most common methods are `SceneManager.change_scene('res://path-to-scene.tscn')` and `SceneManager.reload_scene()`. They already come with pre-packaged animations, but you can always read more about them as well as other features in the [API docs](https://github.com/glass-brick/Scene-Manager/wiki/API).
+The most common methods are `SceneManager.change_scene('res://path-to-scene.tscn')` and `SceneManager.reload_scene()`. They already come with pre-packaged animations, but you can always read more about them as well as other features in the [API docs](https://github.com/glass-brick/Scene-Manager/wiki/API-(Godot-4)).
