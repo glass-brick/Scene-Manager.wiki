@@ -160,6 +160,8 @@ Please check the demo files in this repository for a complete example.
 
 ## get_entity() (DEPRECATED)
 
+This feature has become largely irrelevant thanks to the Node Unique Names added in Godot 4. It is not recommended you use it, and it might be removed in the future.
+
 ```gd
 SceneManager.get_entity(entity_name: String)
 ```
