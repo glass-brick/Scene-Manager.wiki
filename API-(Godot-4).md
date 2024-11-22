@@ -158,7 +158,7 @@ Add your animations to this `AnimationPlayer` and then use their names in the op
 
 Please check the demo files in this repository for a complete example.
 
-## get_entity()
+## get_entity() (Deprecated)
 
 ```gd
 SceneManager.get_entity(entity_name: String)
