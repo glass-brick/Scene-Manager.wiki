@@ -9,7 +9,7 @@
 >     - [fade_in()](#fade_in)
 >     - [Transition Options](#transition-options)
 >   - [set_animation_player()](#set_animation_player)
->   - [get_entity()](#get_entity)
+>   - [get_entity()](#get_entity_deprecated)
 > - [Variables](#Variables)
 > - [Signals](#Signals)
 
@@ -158,7 +158,7 @@ Add your animations to this `AnimationPlayer` and then use their names in the op
 
 Please check the demo files in this repository for a complete example.
 
-## get_entity() (Deprecated)
+## get_entity() (DEPRECATED)
 
 ```gd
 SceneManager.get_entity(entity_name: String)
