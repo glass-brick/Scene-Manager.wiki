@@ -109,7 +109,8 @@ Here are all the possible options with their type, default value, and explanatio
 |pattern|String or Texture|'fade'|Pattern to use for the transition. Using a simple name will load the premade patterns we have designed ([check the list down below!](#built-in-patterns)). Otherwise, you may pass an absolute path to your own pattern `"res://my_pattern.png"` or a `Texture` object.
 |pattern_enter|String or Texture|Same as 'pattern' value|Same as `pattern`, but overrides the pattern only for the fade-to-black transition.
 |pattern_leave|String or Texture|Same as 'pattern' value|Same as `pattern`, but overrides the pattern only for the fade-from-black transition.
-|invert_on_leave|Bool|true|Wether the transition should invert when fading out of black. This usually looks better on, the effect is that the first pixels that turned black are the first ones that fade into the new screen. This generally works for "sweep" transitions like `"horizontal"`, but others such as `"curtains"` might look better with this flag turned off
+|invert_on_enter|Bool|true|Wether the transition should invert when fading into of black. 
+|invert_on_leave|Bool|true|Wether the transition should invert when fading out of black. This usually looks better on, the effect is that the first pixels that turned black are the first ones that fade into the new screen. This generally works for "sweep" transitions like `"horizontal"`, but others such as `"curtains"` might look better with this flag turned off.
 |ease|float|1.0|Amount of ease the animation should have during the transition.
 |ease_enter|float|Same as 'ease' value|Amount of ease the animation should have during the fade-to-black transition.
 |ease_leave|float|Same as 'ease' value|Amount of ease the animation should have during the fade-from-black transition.
@@ -193,5 +194,6 @@ SceneManager.scene_loaded.connect(_on_scene_loaded)
 
 - `scene_unloaded`: Emitted when the first scene is unloaded
 - `scene_loaded`: Emitted when the new scene is loaaded
+- `fade_started`: Emitted when the fade-to-black animation starts
 - `fade_complete`: Emitted when the fade-to-black animation finishes
 - `transition_finished`: Emitted when the transition finishes
