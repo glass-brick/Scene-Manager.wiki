@@ -6,7 +6,7 @@ Are you lost? [Click here to get started!](https://github.com/glass-brick/Scene-
 
 ## About Scene Manager
 
-This plugin was originally made to serve a few use-cases in our team's workflow. It's purpose is to have a simple library that solves problems related to Scene changes. Right now, this means easy transitions and keeping references to unique nodes, but that may change in the future.
+This plugin was originally made to serve a few use-cases in our team's workflow. It's purpose is to have a simple library that solves problems related to Scene changes. Right now, this means easy transitions and loading screens, but that may change in the future.
 
 Our main goal is to provide a general-use, focused and simple API. This means a couple of things:
 - All functions of this library should be related to issues related to changes in scenes.
@@ -17,7 +17,7 @@ Our main goal is to provide a general-use, focused and simple API. This means a 
   - This is obviously subjective. If enough people request a feature we believe is overly specific, we will add it.
 - Always prefer [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control).
   - Instead of implementing a very specific solution to a problem, give the user more control so they can do it themselves.
-  - A good example of this is the Custom Animations feature: we could've added more animations ourselves, or make a preset AnimationPlayer file that the user would need to change, but instead we opted for any user to just make the AnimationPlayer by themselves (following a couple of rules). This should in theory allow for future problems to be solved by the users and keep the library cleaner.
+  - A good example of this is the loading screen feature: we could've shipped a handful of preset loading screens for you to pick from, but instead we let you pass in any scene of your own to use as the loading screen (following a couple of rules). This should in theory allow for future problems to be solved by the users and keep the library cleaner.
 
 ## Contributing
 
