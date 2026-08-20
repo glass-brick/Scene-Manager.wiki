@@ -1,10 +1,10 @@
-### [Home](Home)
+## [Home](Home)
 
-**Guides**
+### Guides
 - [Getting started](Getting-started)
 - [Features](Features)
 - [Transition Options](Transition-Options)
 
-**Reference**
+### Reference
 - [API Reference](API-Reference)
 - [API Reference (Godot 3)](API-Reference-%28Godot-3%29)
