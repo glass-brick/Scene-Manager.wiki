@@ -53,4 +53,4 @@ There are 4 currently available callbacks:
 - "on_fade_out": called when the fade_out is complete (screen is completely black)
 - "on_fade_in": called when the fade_in is complete (transition is completely finished)
 
-As always, check the demo in this repo or the [API docs](https://github.com/glass-brick/Scene-Manager/wiki/API-(Godot-4)) for more info!
+As always, check the demo in this repo or the [API docs](https://github.com/glass-brick/Scene-Manager/wiki/API-Reference) for more info!
