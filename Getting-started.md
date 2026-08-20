@@ -17,7 +17,7 @@ Method 3 (Via Github source, **this will download the latest code, even if it's 
 
 # Use the library
 
-The most common methods are `SceneManager.change_scene('res://path-to-scene.tscn')` and `SceneManager.reload_scene()`. They already come with pre-packaged animations, and large scenes are loaded in the background automatically, so you can also drop in a loading screen with a single option. You can read more about these and other features in the [API docs](https://github.com/glass-brick/Scene-Manager/wiki/API-(Godot-4)).
+The most common methods are `SceneManager.change_scene('res://path-to-scene.tscn')` and `SceneManager.reload_scene()`. They already come with pre-packaged animations, and large scenes are loaded in the background automatically, so you can also drop in a loading screen with a single option. You can read more about these and other features in the [API docs](https://github.com/glass-brick/Scene-Manager/wiki/API-Reference).
 
 
 <img width="960" height="540" alt="Anatomy of a scene change" src="https://github.com/user-attachments/assets/50141644-61c4-44dd-94c2-4ba614030405" />
