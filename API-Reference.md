@@ -53,7 +53,7 @@ Large scenes can be loaded off the main thread so the load overlaps the fade ins
 
 ```gdscript
 SceneManager.change_scene("res://levels/big.tscn", {
-    "loading_screen": true,
+    "use_loading_screen": true,
     "min_loading_time": 1.0,
 })
 ```
@@ -123,7 +123,7 @@ Fades out and back in without changing scene, useful for covering work done in a
 #### preload_scene
 
 ```gdscript
-preload_scene(path: String, cache_mode: int = 0) -> void
+preload_scene(path: String, cache_mode: int = 0, multithreaded: bool = true) -> void
 ```
 
 Starts loading `path` on a worker thread so a later [`change_scene`](#change_scene) can swap it in with no wait. Does nothing if that scene is already loaded or in flight.
@@ -282,7 +282,7 @@ Emitted when `path` failed to load. The scene swap is abandoned and the screen f
 DEFAULT_LOADING_SCREEN
 ```
 
-The loading screen used when `loading_screen` is `true`: a progress bar centred on a transparent background.
+The loading screen used when `use_loading_screen` is `true` and no loading screen is set: a progress bar centred on a transparent background.
 
 #### DEFAULT_ANIMATION_NAME
 
@@ -349,7 +349,7 @@ Reads the configured custom animation player scene, or an empty string when ther
 #### DEFINITIONS
 
 ```gdscript
-DEFINITIONS = [{"default": 2.0, "hint": 1, "hint_string": "0.1,20,0.1,or_greater", "key": "speed", "setting": "scene_manager/defaults/speed", "type": 3}, {"default": Color(0, 0, 0, 1), "hint": 0, "hint_string": "", "key": "color", "setting": "scene_manager/defaults/color", "type": 20}, {"default": "fade", "hint": 3, "hint_string": "fade,circle,curtains,diagonal,horizontal,radial,scribbles,squares,vertical", "key": "pattern", "setting": "scene_manager/defaults/pattern", "type": 4}, {"default": 0.5, "hint": 1, "hint_string": "0,5,0.05,or_greater", "key": "wait_time", "setting": "scene_manager/defaults/wait_time", "type": 3}, {"default": false, "hint": 0, "hint_string": "", "key": "invert_on_enter", "setting": "scene_manager/defaults/invert_on_enter", "type": 1}, {"default": true, "hint": 0, "hint_string": "", "key": "invert_on_leave", "setting": "scene_manager/defaults/invert_on_leave", "type": 1}, {"default": 1.0, "hint": 1, "hint_string": "0.1,5,0.1,or_greater", "key": "ease", "setting": "scene_manager/defaults/ease", "type": 3}, {"default": "Fade", "hint": 0, "hint_string": "", "key": "animation_name", "setting": "scene_manager/defaults/animation_name", "type": 4}, {"default": true, "hint": 0, "hint_string": "", "key": "background_loading", "setting": "scene_manager/defaults/background_loading", "type": 1}, {"default": "", "hint": 13, "hint_string": "*.tscn", "key": "loading_screen", "setting": "scene_manager/defaults/loading_screen", "type": 4}, {"default": 0.0, "hint": 1, "hint_string": "0,10,0.1,or_greater", "key": "min_loading_time", "setting": "scene_manager/defaults/min_loading_time", "type": 3}, {"default": "", "hint": 13, "hint_string": "*.tscn", "key": "", "setting": "scene_manager/animation_player", "type": 4}, {"advanced": true, "default": 0, "hint": 2, "hint_string": "Ignore:0,Reuse:1,Replace:2,Ignore Deep:3,Replace Deep:4", "key": "cache_mode", "setting": "scene_manager/defaults/cache_mode", "type": 2}, {"advanced": true, "default": false, "hint": 0, "hint_string": "", "key": "skip_scene_change", "setting": "scene_manager/defaults/skip_scene_change", "type": 1}, {"advanced": true, "default": false, "hint": 0, "hint_string": "", "key": "skip_fade_out", "setting": "scene_manager/defaults/skip_fade_out", "type": 1}, {"advanced": true, "default": false, "hint": 0, "hint_string": "", "key": "skip_fade_in", "setting": "scene_manager/defaults/skip_fade_in", "type": 1}]
+DEFINITIONS = [{"default": 2.0, "hint": 1, "hint_string": "0.1,20,0.1,or_greater", "key": "speed", "setting": "scene_manager/defaults/speed", "type": 3}, {"default": Color(0, 0, 0, 1), "hint": 0, "hint_string": "", "key": "color", "setting": "scene_manager/defaults/color", "type": 20}, {"default": "fade", "hint": 3, "hint_string": "fade,circle,curtains,diagonal,horizontal,radial,scribbles,squares,vertical", "key": "pattern", "setting": "scene_manager/defaults/pattern", "type": 4}, {"default": 0.5, "hint": 1, "hint_string": "0,5,0.05,or_greater", "key": "wait_time", "setting": "scene_manager/defaults/wait_time", "type": 3}, {"default": false, "hint": 0, "hint_string": "", "key": "invert_on_enter", "setting": "scene_manager/defaults/invert_on_enter", "type": 1}, {"default": true, "hint": 0, "hint_string": "", "key": "invert_on_leave", "setting": "scene_manager/defaults/invert_on_leave", "type": 1}, {"default": 1.0, "hint": 1, "hint_string": "0.1,5,0.1,or_greater", "key": "ease", "setting": "scene_manager/defaults/ease", "type": 3}, {"default": "Fade", "hint": 0, "hint_string": "", "key": "animation_name", "setting": "scene_manager/defaults/animation_name", "type": 4}, {"default": true, "hint": 0, "hint_string": "", "key": "background_loading", "setting": "scene_manager/defaults/background_loading", "type": 1}, {"default": false, "hint": 0, "hint_string": "", "key": "use_loading_screen", "setting": "scene_manager/defaults/use_loading_screen", "type": 1}, {"default": "", "hint": 13, "hint_string": "*.tscn", "key": "loading_screen", "setting": "scene_manager/defaults/loading_screen", "type": 4}, {"default": 0.0, "hint": 1, "hint_string": "0,10,0.1,or_greater", "key": "min_loading_time", "setting": "scene_manager/defaults/min_loading_time", "type": 3}, {"default": "", "hint": 13, "hint_string": "*.tscn", "key": "", "setting": "scene_manager/animation_player", "type": 4}, {"advanced": true, "default": true, "hint": 0, "hint_string": "", "key": "multithreaded_preload", "setting": "scene_manager/defaults/multithreaded_preload", "type": 1}, {"advanced": true, "default": 0, "hint": 2, "hint_string": "Ignore:0,Reuse:1,Replace:2,Ignore Deep:3,Replace Deep:4", "key": "cache_mode", "setting": "scene_manager/defaults/cache_mode", "type": 2}, {"advanced": true, "default": false, "hint": 0, "hint_string": "", "key": "skip_scene_change", "setting": "scene_manager/defaults/skip_scene_change", "type": 1}, {"advanced": true, "default": false, "hint": 0, "hint_string": "", "key": "skip_fade_out", "setting": "scene_manager/defaults/skip_fade_out", "type": 1}, {"advanced": true, "default": false, "hint": 0, "hint_string": "", "key": "skip_fade_in", "setting": "scene_manager/defaults/skip_fade_in", "type": 1}]
 ```
 
 One entry per setting. `key` is the `SceneManager.default_options` key it feeds, or an empty string for a setting that is not an option.
